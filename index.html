@@ -1,160 +1,407 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Who Gets to Know?</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Gets to Know?</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: Georgia, serif;
-      color: #252525;
-      background: #f8f7f3;
-      line-height: 1.7;
-    }
+:root {
+  --paper: #f3f0e8;
+  --ink: #202a35;
+  --red: #a34f42;
+  --muted: #77766f;
+}
 
-    header {
-      min-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 10%;
-      background: #202a35;
-      color: white;
-    }
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, serif;
+}
 
-    .eyebrow {
-      font-family: Arial, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 12px;
-    }
+body {
+  overflow-x: hidden;
+}
 
-    h1 {
-      font-size: clamp(48px, 9vw, 100px);
-      line-height: 1.05;
-      max-width: 900px;
-      margin: 30px 0;
-    }
+.story-scroll {
+  height: 400vh;
+  position: relative;
+}
 
-    header p {
-      font-size: 21px;
-      max-width: 600px;
-    }
+.story-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
 
-    main {
-      max-width: 760px;
-      margin: auto;
-      padding: 60px 25px;
-    }
+.track {
+  display: flex;
+  height: 100%;
+  width: 400vw;
+  will-change: transform;
+}
 
-    section {
-      min-height: 65vh;
-      padding: 70px 0;
-      border-bottom: 1px solid #ccc;
-    }
+.panel {
+  width: 100vw;
+  height: 100%;
+  flex: 0 0 100vw;
+  padding: 9vw;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
 
-    h2 {
-      font-size: 36px;
-      line-height: 1.2;
-    }
+.panel-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
 
-    .number {
-      color: #a34f42;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      letter-spacing: 2px;
-    }
+.eyebrow {
+  font: 11px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+}
 
-    footer {
-      padding: 50px;
-      text-align: center;
-      font-size: 13px;
-    }
+h1 {
+  font-size: clamp(55px, 9vw, 115px);
+  line-height: .98;
+  margin: 28px 0;
+  max-width: 850px;
+}
 
-    @media (max-width: 600px) {
-      header {
-        padding: 8%;
-      }
-      main {
-        padding: 30px 22px;
-      }
-    }
-  </style>
+h2 {
+  font-size: clamp(38px, 6vw, 75px);
+  line-height: 1.05;
+  margin: 20px 0;
+}
+
+p {
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.65;
+  max-width: 550px;
+}
+
+.scroll-note {
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 55px;
+}
+
+.panel:nth-child(2) {
+  background: #e8e3d8;
+}
+
+.panel:nth-child(3) {
+  background: #202a35;
+  color: white;
+}
+
+.panel:nth-child(4) {
+  background: #e7d6cf;
+}
+
+.panel:nth-child(3) .eyebrow {
+  color: #e2a294;
+}
+
+/* Animated decorative elements */
+
+.visual {
+  position: absolute;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(35vw, 420px);
+  height: min(35vw, 420px);
+  z-index: 1;
+}
+
+.orbit {
+  position: absolute;
+  inset: 10%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .35;
+}
+
+.orbit.two {
+  inset: 25%;
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  background: var(--red);
+  border-radius: 50%;
+  position: absolute;
+  top: 15%;
+  left: 48%;
+  transition: all 1s ease;
+}
+
+.panel.active .dot {
+  transform: translate(65px, 90px) scale(1.5);
+}
+
+.panel:nth-child(3) .dot {
+  background: #e2a294;
+}
+
+.network {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(.7);
+  transition: all 1s ease;
+}
+
+.panel.active .network {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.node {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--red);
+  position: absolute;
+}
+
+.node:nth-child(1) { top: 15%; left: 15%; }
+.node:nth-child(2) { top: 35%; left: 75%; }
+.node:nth-child(3) { top: 75%; left: 30%; }
+.node:nth-child(4) { top: 65%; left: 85%; }
+.node:nth-child(5) { top: 45%; left: 45%; }
+
+.network svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+.network line {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: .5;
+}
+
+.progress {
+  position: fixed;
+  z-index: 10;
+  bottom: 25px;
+  left: 9vw;
+  right: 9vw;
+  height: 2px;
+  background: #bcb9b0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 25%;
+  background: var(--red);
+  transition: width .1s linear;
+}
+
+.counter {
+  position: fixed;
+  z-index: 10;
+  right: 9vw;
+  bottom: 38px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 650px) {
+  .panel {
+    padding: 9vw 7vw;
+    align-items: flex-start;
+    padding-top: 23vh;
+  }
+
+  .visual {
+    width: 45vw;
+    height: 45vw;
+    top: 78%;
+    right: 8%;
+  }
+
+  .progress {
+    left: 7vw;
+    right: 7vw;
+  }
+
+  .counter {
+    right: 7vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="eyebrow">An investigation into digital privacy</div>
+<div class="story-scroll">
+  <div class="story-stage">
+    <div class="track" id="track">
 
-    <h1>Who Gets to Know?</h1>
+      <!-- PANEL 1 -->
+      <section class="panel active">
+        <div class="panel-content">
+          <div class="eyebrow">An investigation into digital privacy</div>
+          <h1>Who gets to know?</h1>
+          <p>
+            How the collection and circulation of personal
+            information can expose transgender athletes
+            without their consent.
+          </p>
+          <div class="scroll-note">Scroll to continue →</div>
+        </div>
+        <div class="visual">
+          <div class="orbit"></div>
+          <div class="orbit two"></div>
+          <div class="dot"></div>
+        </div>
+      </section>
 
-    <p>
-      How the collection and circulation of personal
-      information can expose transgender athletes
-      without their consent.
-    </p>
+      <!-- PANEL 2 -->
+      <section class="panel">
+        <div class="panel-content">
+          <div class="eyebrow">01 — Collection</div>
+          <h2>It starts with a piece of information.</h2>
+          <p>
+            A photograph. A competition record.
+            A social media post. Information that
+            exists in one context can be collected
+            and brought into another.
+          </p>
+        </div>
+        <div class="visual">
+          <div class="orbit"></div>
+          <div class="orbit two"></div>
+          <div class="dot"></div>
+        </div>
+      </section>
 
-    <p class="eyebrow">Scroll to explore ↓</p>
-  </header>
+      <!-- PANEL 3 -->
+      <section class="panel">
+        <div class="panel-content">
+          <div class="eyebrow">02 — Aggregation</div>
+          <h2>Separate pieces become a network.</h2>
+          <p>
+            When information from different sources
+            is connected, it can reveal far more
+            than any individual source did alone.
+          </p>
+        </div>
+        <div class="visual">
+          <div class="network">
+            <svg viewBox="0 0 400 400">
+              <line x1="60" y1="60" x2="300" y2="140"/>
+              <line x1="60" y1="60" x2="180" y2="320"/>
+              <line x1="300" y1="140" x2="340" y2="280"/>
+              <line x1="180" y1="320" x2="340" y2="280"/>
+              <line x1="180" y1="320" x2="200" y2="180"/>
+              <line x1="200" y1="180" x2="60" y2="60"/>
+              <line x1="200" y1="180" x2="300" y2="140"/>
+            </svg>
+            <div class="node"></div>
+            <div class="node"></div>
+            <div class="node"></div>
+            <div class="node"></div>
+            <div class="node"></div>
+          </div>
+        </div>
+      </section>
 
-  <main>
+      <!-- PANEL 4 -->
+      <section class="panel">
+        <div class="panel-content">
+          <div class="eyebrow">03 — Consequences</div>
+          <h2>But who controls the information?</h2>
+          <p>
+            Once information is published, it can
+            be copied, redistributed, and archived.
+            What does privacy mean when information
+            is difficult to take back?
+          </p>
+          <div class="scroll-note">End of introduction</div>
+        </div>
+        <div class="visual">
+          <div class="orbit"></div>
+          <div class="orbit two"></div>
+          <div class="dot"></div>
+        </div>
+      </section>
 
-    <section>
-      <div class="number">01 — INTRODUCTION</div>
-      <h2>When information becomes exposure</h2>
-      <p>
-        The internet has made it easier than ever to
-        collect, organize, and distribute information
-        about individuals.
-      </p>
-      <p>
-        But what happens when information about an
-        athlete's identity is collected and published
-        without their consent?
-      </p>
-    </section>
+    </div>
+  </div>
+</div>
 
-    <section>
-      <div class="number">02 — THE WEBSITES</div>
-      <h2>Building a searchable record</h2>
-      <p>
-        Websites can aggregate information from
-        different sources into centralized databases.
-        What does this mean for individual privacy?
-      </p>
-    </section>
+<div class="progress">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
 
-    <section>
-      <div class="number">03 — THE CONSEQUENCES</div>
-      <h2>Information doesn't disappear</h2>
-      <p>
-        Once information is published, it can be copied,
-        redistributed, and archived elsewhere.
-      </p>
-    </section>
+<div class="counter" id="counter">01 / 04</div>
 
-    <section>
-      <div class="number">04 — CONCLUSION</div>
-      <h2>Who controls your identity?</h2>
-      <p>
-        Where should we draw the line between public
-        information and personal privacy?
-      </p>
-    </section>
+<script>
+const story = document.querySelector(".story-scroll");
+const track = document.querySelector("#track");
+const panels = document.querySelectorAll(".panel");
+const progressFill = document.querySelector("#progressFill");
+const counter = document.querySelector("#counter");
 
-  </main>
+function updateStory() {
+  const rect = story.getBoundingClientRect();
+  const scrollable = story.offsetHeight - window.innerHeight;
 
-  <footer>
-    An independent research project · Sources and citations
-    to be added
-  </footer>
+  const progress = Math.max(
+    0,
+    Math.min(1, -rect.top / scrollable)
+  );
+
+  const maxMove = track.scrollWidth - window.innerWidth;
+
+  track.style.transform =
+    `translate3d(${-progress * maxMove}px, 0, 0)`;
+
+  const activeIndex = Math.min(
+    panels.length - 1,
+    Math.floor(progress * panels.length)
+  );
+
+  panels.forEach((panel, index) => {
+    panel.classList.toggle("active", index === activeIndex);
+  });
+
+  progressFill.style.width = `${progress * 100}%`;
+
+  counter.textContent =
+    `0${activeIndex + 1} / 0${panels.length}`;
+}
+
+window.addEventListener("scroll", updateStory);
+window.addEventListener("resize", updateStory);
+
+updateStory();
+</script>
 
 </body>
 </html>

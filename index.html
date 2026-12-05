@@ -44,20 +44,20 @@ body {
 
 .track {
   display: flex;
-  height: 100%;
   width: 400vw;
-  will-change: transform;
+  height: 100%;
+  background-image: url("images/background.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left bottom;
 }
 
 .panel {
   width: 100vw;
   height: 100%;
-  flex: 0 0 100vw;
-  padding: 9vw;
+  flex-shrink: 0;
   position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+  background: transparent;
 }
 
 .panel-content {
@@ -100,20 +100,26 @@ p {
 }
 
 .panel:nth-child(2) {
-  background: #e8e3d8;
 }
 
 .panel:nth-child(3) {
-  background: #202a35;
-  color: white;
 }
 
 .panel:nth-child(4) {
-  background: #e7d6cf;
 }
 
 .panel:nth-child(3) .eyebrow {
-  color: #e2a294;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.panel.active .reveal {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Animated decorative elements */
@@ -265,13 +271,10 @@ p {
       <!-- PANEL 1 -->
       <section class="panel active">
         <div class="panel-content">
-          <div class="eyebrow">An investigation into digital privacy</div>
-          <h1>Who gets to know?</h1>
-          <p>
-            How the collection and circulation of personal
-            information can expose transgender athletes
-            without their consent.
-          </p>
+          <div class="reveal">
+            <h2>Who gets to know?</h2>
+            <p>Your opening text goes here.</p>
+          </div>
           <div class="scroll-note">Scroll to continue →</div>
         </div>
         <div class="visual">

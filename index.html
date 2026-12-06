@@ -417,7 +417,11 @@ function updateStory() {
   const rect = story.getBoundingClientRect();
   const scrollable = Math.max(1, story.offsetHeight - window.innerHeight);
   const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-const beatPosition = Math.min(progress * totalBeats, totalBeats - 0.001);
+
+  const maxMove = track.scrollWidth - window.innerWidth;
+  track.style.transform = `translate3d(${-progress * maxMove}px, 0, 0)`;
+
+  const beatPosition = Math.min(progress * totalBeats, totalBeats - 0.001);
 
 let beatsBeforePanel = 0;
 let activeIndex = 0;

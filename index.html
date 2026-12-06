@@ -30,7 +30,7 @@ body {
 
 /* The vertical scroll area */
 .story-scroll {
-  height: 750vh;
+  height: 600vh;
   position: relative;
 }
 
@@ -112,6 +112,17 @@ body {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.beat-content {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.beat-content.shown {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .panel-bottom {
@@ -349,11 +360,14 @@ Though there’s no easy answer to this, discourse around transgender women in s
 </section>
           
 
-      <section class="panel">
+      <section class="panel" data-beats ="2">
         <div class="panel-content reveal">
-          <h1>
+          <h1 class="beat-content">
 And online sites and social media take this to an extreme.
             </h1>
+          <h2 class = "beat-content">
+            hahahahahahahah
+          </h2>
         </div>
 
       </section>
@@ -384,82 +398,85 @@ And online sites and social media take this to an extreme.
 <script>
 const story = document.querySelector(".story-scroll");
 const track = document.querySelector("#track");
-const panels = document.querySelectorAll(".panel");
+const panels = [...document.querySelectorAll(".panel")];
 const progressFill = document.querySelector("#progressFill");
 const counter = document.querySelector("#counter");
 
-function updateStory() {
-  const rect = story.getBoundingClientRect();
-
-  const scrollable = Math.max(
-    1,
-    story.offsetHeight - window.innerHeight
-  );
-
-  const progress = Math.max(
-    0,
-    Math.min(1, -rect.top / scrollable)
-  );
-
-  // KEYBOARD NAVIGATION
-window.addEventListener("keydown", function(event) {
-
-  // Don't interfere with typing in text fields
-  if (
-    event.target.tagName === "INPUT" ||
-    event.target.tagName === "TEXTAREA" ||
-    event.target.isContentEditable
-  ) {
-    return;
-  }
-
-  const scrollable = story.offsetHeight - window.innerHeight;
-  const panelStep = scrollable / panels.length;
-
-  if (event.key === "ArrowRight") {
-    event.preventDefault();
-    window.scrollBy({
-      top: panelStep,
-      behavior: "smooth"
-    });
-  }
-
-  if (event.key === "ArrowLeft") {
-    event.preventDefault();
-    window.scrollBy({
-      top: -panelStep,
-      behavior: "smooth"
-    });
-  }
-
+// data-beats sets how many scroll steps a panel occupies.
+// Default is one step. Ensure it is at least the number of reveal items.
+const beatsPerPanel = panels.map(panel => {
+  const revealCount = panel.querySelectorAll(".beat-content").length;
+  const requestedBeats = Number(panel.dataset.beats) || 1;
+  return Math.max(1, requestedBeats, revealCount);
 });
 
-  // Move the horizontal story according to vertical scroll
-  const maxMove = track.scrollWidth - window.innerWidth;
+const totalBeats = beatsPerPanel.reduce((sum, beats) => sum + beats, 0);
 
-  track.style.transform =
-    `translate3d(${-progress * maxMove}px, 0, 0)`;
+function updateStory() {
+  const rect = story.getBoundingClientRect();
+  const scrollable = Math.max(1, story.offsetHeight - window.innerHeight);
+  const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+  const beatPosition = progress * totalBeats;
 
-  // Determine which panel is currently visible
-  const activeIndex = Math.min(
-    panels.length - 1,
-    Math.floor(progress * panels.length)
+  // Find the panel and current beat within that panel.
+  let beatsBeforePanel = 0;
+  let activeIndex = panels.length - 1;
+
+  for (let i = 0; i < beatsPerPanel.length; i++) {
+    if (beatPosition < beatsBeforePanel + beatsPerPanel[i] || i === panels.length - 1) {
+      activeIndex = i;
+      break;
+    }
+    beatsBeforePanel += beatsPerPanel[i];
+  }
+
+  const beatWithinPanel = Math.min(
+    beatsPerPanel[activeIndex] - 1,
+    Math.floor(beatPosition - beatsBeforePanel)
   );
+
+  // Keep the track fixed during a panel's reveal beats.
+  const panelProgress = (beatsBeforePanel + beatWithinPanel) / totalBeats;
+  const maxMove = track.scrollWidth - window.innerWidth;
+  track.style.transform = `translate3d(${-panelProgress * maxMove}px, 0, 0)`;
 
   panels.forEach((panel, index) => {
     panel.classList.toggle("active", index === activeIndex);
+
+    panel.querySelectorAll(".beat-content").forEach((item, itemIndex) => {
+      item.classList.toggle("shown", index < activeIndex || (
+        index === activeIndex && itemIndex <= beatWithinPanel
+      ));
+    });
   });
 
-  // Update progress bar
   progressFill.style.width = `${progress * 100}%`;
-
-  // Update section counter
   counter.textContent =
-    `0${activeIndex + 1} / 0${panels.length}`;
+    `${String(activeIndex + 1).padStart(2, "0")} / ${String(panels.length).padStart(2, "0")}`;
+}
+
+function handleKeydown(event) {
+  if (
+    event.target.matches("input, textarea, select") ||
+    event.target.isContentEditable
+  ) return;
+
+  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+
+  event.preventDefault();
+
+  const scrollable = story.offsetHeight - window.innerHeight;
+  const beatStep = scrollable / totalBeats;
+
+  window.scrollBy({
+    top: event.key === "ArrowRight" ? beatStep : -beatStep,
+    behavior: "smooth"
+  });
 }
 
 window.addEventListener("scroll", updateStory);
 window.addEventListener("resize", updateStory);
+window.addEventListener("keydown", handleKeydown);
 
 updateStory();
 </script>

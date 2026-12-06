@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Who Gets to Know?</title>
+<title>Data Privacy and Transgender Athletes</title>
 
 <style>
 * {
@@ -119,87 +119,6 @@ p {
   transform: translateY(0);
 }
 
-/* Decorative animated elements */
-.visual {
-  position: absolute;
-  right: 10%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(35vw, 420px);
-  height: min(35vw, 420px);
-  z-index: 1;
-}
-
-.orbit {
-  position: absolute;
-  inset: 10%;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  opacity: .35;
-}
-
-.orbit.two {
-  inset: 25%;
-}
-
-.dot {
-  width: 22px;
-  height: 22px;
-  background: var(--red);
-  border-radius: 50%;
-  position: absolute;
-  top: 15%;
-  left: 48%;
-  transition: all 1s ease;
-}
-
-.panel.active .dot {
-  transform: translate(65px, 90px) scale(1.5);
-}
-
-.panel:nth-child(3) .dot {
-  background: #e2a294;
-}
-
-.network {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: scale(.7);
-  transition: all 1s ease;
-}
-
-.panel.active .network {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.node {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--red);
-  position: absolute;
-}
-
-.node:nth-child(1) { top: 15%; left: 15%; }
-.node:nth-child(2) { top: 35%; left: 75%; }
-.node:nth-child(3) { top: 75%; left: 30%; }
-.node:nth-child(4) { top: 65%; left: 85%; }
-.node:nth-child(5) { top: 45%; left: 45%; }
-
-.network svg {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-}
-
-.network line {
-  stroke: currentColor;
-  stroke-width: 1.5;
-  opacity: .5;
-}
-
 /* Progress indicator */
 .progress {
   position: fixed;
@@ -274,98 +193,57 @@ p {
       <section class="panel active">
         <div class="panel-content">
           <div class="reveal">
-            <div class="eyebrow">An introduction</div>
-            <h1>Who gets to know?</h1>
-            <p>Your opening text goes here.</p>
-            <div class="scroll-note">Scroll to continue →</div>
+            <h1>Data Privacy and Transgender Athletes</h1>
+            <p>How online databases and social media rob athletes of privacy, autonomy, and the opportunity to compete. </p>
+            <div class="scroll-note">Scroll to continue ↓</div>
           </div>
         </div>
 
-        <div class="visual">
-          <div class="orbit"></div>
-          <div class="orbit two"></div>
-          <div class="dot"></div>
-        </div>
+
       </section>
 
       <!-- PANEL 2 -->
       <section class="panel">
         <div class="panel-content">
           <div class="reveal">
-            <div class="eyebrow">01 — Collection</div>
-            <h2>It starts with a piece of information.</h2>
             <p>
-              A photograph. A competition record.
-              A social media post. Information that
-              exists in one context can be collected
-              and brought into another.
+              Over 30 million youth in the United States play sports. So do over 50 million adults.
+            </p>
+            <p>
+              Sports are beneficial to the physical and mental health of participants, and athletes at any level experience increased fitness, positive psychological impacts, and lifelong health benefits.
+Sports are also an important way to make friends, develop conflict resolution and teamwork skills, work on goal setting, and learn to be sportsmanlike and patient with others. 
             </p>
           </div>
         </div>
 
-        <div class="visual">
-          <div class="orbit"></div>
-          <div class="orbit two"></div>
-          <div class="dot"></div>
-        </div>
       </section>
 
       <!-- PANEL 3 -->
       <section class="panel">
         <div class="panel-content">
           <div class="reveal">
-            <div class="eyebrow">02 — Aggregation</div>
-            <h2>Separate pieces become a network.</h2>
             <p>
-              When information from different sources
-              is connected, it can reveal far more
-              than any individual source did alone.
+              But equity within sports is a huge ongoing debate, especially when it comes to women’s sports and specifically the participation of transgender women.
+
+Though there’s no easy answer to this, discourse around transgender women in sports tends to be hateful, harmful, and often political rather than working towards a solution. 
+
+And online sites and social media take this to an extreme.
             </p>
           </div>
         </div>
 
-        <div class="visual">
-          <div class="network">
-            <svg viewBox="0 0 400 400">
-              <line x1="60" y1="60" x2="300" y2="140"/>
-              <line x1="60" y1="60" x2="180" y2="320"/>
-              <line x1="300" y1="140" x2="340" y2="280"/>
-              <line x1="180" y1="320" x2="340" y2="280"/>
-              <line x1="180" y1="320" x2="200" y2="180"/>
-              <line x1="200" y1="180" x2="60" y2="60"/>
-              <line x1="200" y1="180" x2="300" y2="140"/>
-            </svg>
-
-            <div class="node"></div>
-            <div class="node"></div>
-            <div class="node"></div>
-            <div class="node"></div>
-            <div class="node"></div>
-          </div>
-        </div>
       </section>
 
       <!-- PANEL 4 -->
       <section class="panel">
         <div class="panel-content">
           <div class="reveal">
-            <div class="eyebrow">03 — Consequences</div>
-            <h2>But who controls the information?</h2>
+            <h2>Let's look at a few examples...</h2>
             <p>
-              Once information is published, it can
-              be copied, redistributed, and archived.
-              What does privacy mean when information
-              is difficult to take back?
             </p>
-            <div class="scroll-note">End of introduction</div>
           </div>
         </div>
 
-        <div class="visual">
-          <div class="orbit"></div>
-          <div class="orbit two"></div>
-          <div class="dot"></div>
-        </div>
       </section>
 
     </div>

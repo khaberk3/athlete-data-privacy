@@ -30,7 +30,7 @@ body {
 
 /* The vertical scroll area */
 .story-scroll {
-  height: 600vh;
+  height: auto;
   position: relative;
 }
 
@@ -402,8 +402,6 @@ const panels = [...document.querySelectorAll(".panel")];
 const progressFill = document.querySelector("#progressFill");
 const counter = document.querySelector("#counter");
 
-// data-beats sets how many scroll steps a panel occupies.
-// Default is one step. Ensure it is at least the number of reveal items.
 const beatsPerPanel = panels.map(panel => {
   const revealCount = panel.querySelectorAll(".beat-content").length;
   const requestedBeats = Number(panel.dataset.beats) || 1;
@@ -412,43 +410,39 @@ const beatsPerPanel = panels.map(panel => {
 
 const totalBeats = beatsPerPanel.reduce((sum, beats) => sum + beats, 0);
 
+// One extra viewport is needed because the sticky stage is 100vh tall.
+story.style.height = `${(totalBeats + 1) * 100}vh`;
+
 function updateStory() {
   const rect = story.getBoundingClientRect();
   const scrollable = Math.max(1, story.offsetHeight - window.innerHeight);
   const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-  const beatPosition = progress * totalBeats;
+const beatPosition = Math.min(progress * totalBeats, totalBeats - 0.001);
 
-  // Find the panel and current beat within that panel.
-  let beatsBeforePanel = 0;
-  let activeIndex = panels.length - 1;
+let beatsBeforePanel = 0;
+let activeIndex = 0;
 
-  for (let i = 0; i < beatsPerPanel.length; i++) {
-    if (beatPosition < beatsBeforePanel + beatsPerPanel[i] || i === panels.length - 1) {
-      activeIndex = i;
-      break;
-    }
-    beatsBeforePanel += beatsPerPanel[i];
+for (let i = 0; i < beatsPerPanel.length; i++) {
+  if (beatPosition < beatsBeforePanel + beatsPerPanel[i]) {
+    activeIndex = i;
+    break;
   }
+  beatsBeforePanel += beatsPerPanel[i];
+}
 
-  const beatWithinPanel = Math.min(
-    beatsPerPanel[activeIndex] - 1,
-    Math.floor(beatPosition - beatsBeforePanel)
-  );
+const beatWithinPanel = Math.floor(beatPosition - beatsBeforePanel);
 
-  // Keep the track fixed during a panel's reveal beats.
-  const panelProgress = (beatsBeforePanel + beatWithinPanel) / totalBeats;
-  const maxMove = track.scrollWidth - window.innerWidth;
-  track.style.transform = `translate3d(${-panelProgress * maxMove}px, 0, 0)`;
+panels.forEach((panel, index) => {
+  panel.classList.toggle("active", index === activeIndex);
 
-  panels.forEach((panel, index) => {
-    panel.classList.toggle("active", index === activeIndex);
+  panel.querySelectorAll(".beat-content").forEach((item, itemIndex) => {
+    const shown =
+      index < activeIndex ||
+      (index === activeIndex && itemIndex <= beatWithinPanel);
 
-    panel.querySelectorAll(".beat-content").forEach((item, itemIndex) => {
-      item.classList.toggle("shown", index < activeIndex || (
-        index === activeIndex && itemIndex <= beatWithinPanel
-      ));
-    });
+    item.classList.toggle("shown", shown);
   });
+});
 
   progressFill.style.width = `${progress * 100}%`;
   counter.textContent =

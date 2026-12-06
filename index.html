@@ -151,6 +151,7 @@ body {
 /* Third panel: centered */
 .panel:nth-child(3) .panel-content {
   margin: 0 auto;
+  margin-top: 3vh;
   width: 100%;
   max-width: none;
 }
@@ -187,6 +188,13 @@ p1 {
   max-width: none;
   margin-bottom: 2em;
   display: block;
+}
+
+caption {
+  font-size: clamp(13px, 1.4vw, 17px)
+  max-width: none;
+  color: #666666;
+  text-align: center;
 }
 
 .scroll-note {
@@ -333,6 +341,11 @@ Though there’s no easy answer to this, discourse around transgender women in s
         <div class="panel-image-bottom reveal">
           <img src = "images/tweet1.png" alt=A transphobic tweet from account HeCheated.>
         </div>
+          <div class="panel-content reveal">
+            <caption>
+              This transphobic post implies that transgender women are simply men who want to perform better, which is untrue. This sort of content is common throughout the Internet
+            </caption>
+          </div>
 </section>
           
 
@@ -366,7 +379,7 @@ And online sites and social media take this to an extreme.
   <div class="progress-fill" id="progressFill"></div>
 </div>
 
-<div class="counter" id="counter">01 / 04</div>
+<div class="counter" id="counter">01 / 05</div>
 
 <script>
 const story = document.querySelector(".story-scroll");
@@ -430,7 +443,7 @@ window.addEventListener("keydown", function(event) {
   // Determine which panel is currently visible
   const activeIndex = Math.min(
     panels.length - 1,
-    Math.floor(progress * panels.length * 1.15)
+    Math.floor(progress * panels.length)
   );
 
   panels.forEach((panel, index) => {

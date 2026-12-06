@@ -30,7 +30,7 @@ body {
 
 /* The vertical scroll area */
 .story-scroll {
-  height: 400vh;
+  height: 600vh;
   position: relative;
 }
 
@@ -74,18 +74,28 @@ body {
   z-index: 2;
 }
 
-.eyebrow {
-  font: 11px Arial, sans-serif;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--red);
+/* Second panel: lower right */
+.panel:nth-child(2) .panel-content {
+  margin-left: auto;
+  margin-top: 15vh;
+}
+
+/* Third panel: centered */
+.panel:nth-child(3) .panel-content {
+  margin: 0 auto;
+}
+
+/* Fourth panel: upper left */
+.panel:nth-child(4) .panel-content {
+  margin-right: auto;
+  margin-top: -10vh;
 }
 
 h1 {
-  font-size: clamp(55px, 9vw, 115px);
+  font-size: clamp(55px, 7vw, 115px);
   line-height: .98;
   margin: 28px 0;
-  max-width: 850px;
+  max-width: 1200px;
 }
 
 h2 {
@@ -110,8 +120,8 @@ p {
 /* Text fades in as its panel becomes active */
 .reveal {
   opacity: 0;
-  transform: translateY(25px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transform: translateY(15px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
 }
 
 .panel.active .reveal {
@@ -286,7 +296,7 @@ function updateStory() {
   // Determine which panel is currently visible
   const activeIndex = Math.min(
     panels.length - 1,
-    Math.floor(progress * panels.length)
+    Math.floor(progress * panels.length * 1.15)
   );
 
   panels.forEach((panel, index) => {

@@ -89,26 +89,51 @@ body {
   padding: 8vh 9vw 15vh;
 }
 
-.panel:nth-child(2) .panel-content {
+.panel-two {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 7vh 9vw 8vh;
+}
+
+.panel-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 5vw;
+  width: 100%;
+}
+
+.panel-two .panel-content {
   width: 45%;
   flex-shrink: 0;
-  margin-left: auto;
-  max-width: 900px;
 }
 
 .panel-image {
   width: 42%;
-  height: auto;
+  margin-top: -2vh;
   position: relative;
   z-index: 2;
-  overflow: visible;
 }
 
 .panel-image img {
   width: 100%;
   height: auto;
   display: block;
-  object-fit: contain;
+}
+
+.panel-bottom {
+  width: 100%;
+  margin-top: 4vh;
+  position: relative;
+  z-index: 2;
+}
+
+.panel-bottom p {
+  max-width: none;
+  width: 100%;
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.5;
 }
 
 
@@ -246,8 +271,8 @@ p {
       </section>
 
       <!-- PANEL 2 -->
-      <section class="panel">
-        <div class="panel-content">
+      <section class="panel panel-two">
+        <div class="panel-top">
           <div class="reveal">
             <p>
               Over 30 million youth in the United States play sports. So do over 50 million adults.
@@ -255,14 +280,16 @@ p {
             <p>
               Sports are beneficial to the physical and mental health of participants, and athletes at any level experience increased fitness, positive psychological impacts, and lifelong health benefits.
              </p>
-            <p>
-Sports are also an important way to make friends, develop conflict resolution and teamwork skills, work on goal setting, and learn to be sportsmanlike and patient with others. 
-            </p>
           </div>
         </div>
 
     <div class="panel-image reveal">
     <img src="images/participation_graph" alt="58% of youth ages 6-17 in the United States participate in organized sports">
+    </div>
+    <div class="panel-bottom reveal">
+                    <p>
+Sports are also an important way to make friends, develop conflict resolution and teamwork skills, work on goal setting, and learn to be sportsmanlike and patient with others. 
+            </p>
     </div>
 
       </section>

@@ -89,7 +89,7 @@ body {
 
 .panel-top {
   display: flex;
-  align-items: flex-start;
+  align-items: start;
   margin-top: 8vh;
   justify-content: space-between;
   gap: 5vw;
@@ -103,7 +103,7 @@ body {
 
 .panel-image {
   width: 50%;
-  margin-top: 8vh;
+  margin-top: 0;
   position: relative;
   z-index: 2;
 }
@@ -116,7 +116,7 @@ body {
 
 .panel-bottom {
   width: 100%;
-  margin-top: 4vh;
+  margin-top: 0;
   position: relative;
   z-index: 2;
 }
@@ -128,16 +128,38 @@ body {
   line-height: 1.5;
 }
 
+.panel:nth-child(3) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8vh 9vw;
+}
+
+.panel-image-bottom {
+  width: 65%;
+  margin: 3vh auto 0;
+  position: relative;
+  z-index: 2;
+}
+
+.panel-image-bottom img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 /* Third panel: centered */
 .panel:nth-child(3) .panel-content {
   margin: 0 auto;
+  width: 100%;
+  max-width: none;
 }
 
 /* Fourth panel: upper left */
 .panel:nth-child(4) .panel-content {
   margin-right: auto;
-  margin-top: -10vh;
+  width: 100%;
+  max-width: none;
 }
 
 h1 {
@@ -308,6 +330,9 @@ Sports are also an important way to make friends, develop conflict resolution an
 Though there’s no easy answer to this, discourse around transgender women in sports tends to be hateful, harmful, and often political rather than working towards a solution. 
             </p1>
           </div>
+        <div class="panel-image-bottom reveal">
+          <img src = "images/tweet1.png" alt=A transphobic tweet from account HeCheated.>
+        </div>
 </section>
           
 
@@ -362,6 +387,39 @@ function updateStory() {
     0,
     Math.min(1, -rect.top / scrollable)
   );
+
+  // KEYBOARD NAVIGATION
+window.addEventListener("keydown", function(event) {
+
+  // Don't interfere with typing in text fields
+  if (
+    event.target.tagName === "INPUT" ||
+    event.target.tagName === "TEXTAREA" ||
+    event.target.isContentEditable
+  ) {
+    return;
+  }
+
+  const scrollable = story.offsetHeight - window.innerHeight;
+  const panelStep = scrollable / panels.length;
+
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    window.scrollBy({
+      top: panelStep,
+      behavior: "smooth"
+    });
+  }
+
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    window.scrollBy({
+      top: -panelStep,
+      behavior: "smooth"
+    });
+  }
+
+});
 
   // Move the horizontal story according to vertical scroll
   const maxMove = track.scrollWidth - window.innerWidth;

@@ -219,7 +219,7 @@ caption {
 .reveal {
   opacity: 0;
   transform: translateY(15px);
-  transition: opacity 1.2s ease, transform 1.2s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .panel.active .reveal {
@@ -360,7 +360,7 @@ Though there’s no easy answer to this, discourse around transgender women in s
 </section>
           
 
-      <section class="panel" data-beats ="2">
+      <section class="panel" data-beats ="3">
         <div class="panel-content reveal">
           <h1 class="beat-content">
 And online sites and social media take this to an extreme.
@@ -442,8 +442,19 @@ function updateStory() {
   const maxMove = track.scrollWidth - window.innerWidth;
   let trackPosition = activeIndex;
 
-  if (beatsPerPanel[activeIndex] === 1 && activeIndex < panels.length - 1) {
-    trackPosition += beatPosition - beatsBeforePanel;
+  // Use the last beat of each panel to travel to the next one.
+  // Earlier beats on multi-beat panels stay in place for reveals.
+  if (activeIndex < panels.length - 1) {
+    const fractionThroughBeat =
+      beatPosition - Math.floor(beatPosition);
+
+    const isTravelBeat =
+      beatsPerPanel[activeIndex] === 1 ||
+      beatWithinPanel === beatsPerPanel[activeIndex] - 1;
+
+    if (isTravelBeat) {
+      trackPosition += fractionThroughBeat;
+    }
   }
 
   track.style.transform =

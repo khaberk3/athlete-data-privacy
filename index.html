@@ -46,7 +46,7 @@ body {
 /* The horizontal strip containing all panels */
 .track {
   display: flex;
-  width: 1400vw;
+  width: 1600vw;
   height: 100%;
   position: relative;
 
@@ -279,6 +279,31 @@ body {
   height: auto;
 }
 
+.panel:nth-child(16) .panel-content {
+  display: block;
+  align-items: center;
+  gap: 3vw;
+  width: 100%;
+  max-width: none;
+  text-align: left;
+}
+.panel:nth-child(16) .panel-five-row {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  width: 100%;
+}
+.panel:nth-child(16) .panel-image {
+  width: 45%;
+  flex-shrink: 0;
+}
+
+.panel:nth-child(16) .panel-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .panel:nth-child(10) .panel-text {
   flex: 1;
 }
@@ -437,6 +462,25 @@ caption {
   font-size: clamp(19px, 1.8vw, 22px);
   max-width: none;
   width: 100%
+}
+
+.panel:nth-child(8) .panel-content,
+.panel:nth-child(15) .panel-content {
+  width: 100%;
+  max-width: none;
+}
+
+.panel:nth-child(8) p,
+.panel:nth-child(15) p,
+.panel:nth-child(15) p2 {
+  width: 100%;
+  max-width: none;
+}
+
+/* Smaller paragraph text in panel 13 */
+.panel:nth-child(13) .panel-13-text p {
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.5;
 }
 
 .panel:nth-child(11) .panel-content p {
@@ -834,8 +878,31 @@ Take a look at this excerpt from HeCheated's home page.
         Spreading hate and breaching data privacy online does nothing to promote equity on the field. And the negative impacts of these sites have an incredibly far reach.
       </p>
     </div>
-
       </section>
+
+  <!-- PANEL 16 -->
+<section class="panel" data-beats="3">
+  <div class="panel-content">
+    <div class="beat-content panel-five-row">
+      <div class="panel-image">
+        <img src="images/blaire.png"
+             alt="Volleyball player Blaire Fleming">
+      </div>
+
+      <p>
+        When volleyball player Blaire Fleming was outed online, her entire team suffered. They faced invasive attention from the media, other schools refused to play games because they didn’t want the negative attention, and her school had to increase the presence of armed guards to defend both cis and trans athletes from violence.
+      </p>
+    </div>
+
+    <div class="beat-content panel-five-row">
+      <p>Verónica Garcia was only in high school when she was outed on social media by an anti-trans activist. The story spread all over the Internet, was covered by Fox News, and resulted in legal investigations into multiple high schools in the area. Anti-trans protests were held at her meets, disrupting the experience of everyone there. Online hatred also exacerbated hardships in her personal life.
+      </p>
+      <div class="panel-image">
+        <img src="images/veronica.png" alt="Track athlete Veronica Garcia">
+      </div>
+    </div>
+  </div>
+</section>
 
       
     </div>

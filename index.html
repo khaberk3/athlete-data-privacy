@@ -366,7 +366,7 @@ Though there’s no easy answer to this, discourse around transgender women in s
 And online sites and social media take this to an extreme.
             </h1>
           <h2 class = "beat-content">
-            hahahahahahahah
+            Let's look at a few examples...
           </h2>
         </div>
 
@@ -461,7 +461,15 @@ function updateStory() {
     `translate3d(${-trackPosition * (maxMove / (panels.length - 1))}px, 0, 0)`;
 
   panels.forEach((panel, index) => {
-    panel.classList.toggle("active", index === activeIndex);
+    const incomingPanel =
+  isTravelBeat && activeIndex < panels.length - 1
+    ? activeIndex + 1
+    : -1;
+
+panel.classList.toggle(
+  "active",
+  index === activeIndex || index === incomingPanel
+);
 
     panel.querySelectorAll(".beat-content").forEach((item, itemIndex) => {
       const shown =

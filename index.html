@@ -174,6 +174,15 @@ body {
   max-width: none;
 }
 
+/* PANEL 5 */
+.panel:nth-child(5) .panel-content {
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    margin: 0 auto;
+    margin-top: 3vh;
+}
+
 h1 {
   font-size: clamp(55px, 7vw, 115px);
   font-family: Arial, sans-serif;
@@ -186,6 +195,15 @@ h2 {
   font-size: clamp(38px, 6vw, 75px);
   line-height: 1.05;
   margin: 20px 0;
+}
+
+h3 {
+  font-size: clamp(38px, 6vw, 75px);
+  max-width: none;
+  margin-bottom: 2em;
+  display: block;
+  font-family: Arial, sans-serif;
+  color: #666666;
 }
 
 p {
@@ -202,7 +220,7 @@ p1 {
 }
 
 caption {
-  font-size: clamp(13px, 1.4vw, 17px)
+  font-size: clamp(13px, 1.4vw, 17px);
   max-width: none;
   color: #666666;
   text-align: center;
@@ -354,7 +372,7 @@ Though there’s no easy answer to this, discourse around transgender women in s
         </div>
           <div class="panel-content reveal">
             <caption>
-              This transphobic post implies that transgender women are simply men who want to perform better, which is untrue. This sort of content is common throughout the Internet
+              This transphobic post implies that transgender women are simply men who want to perform better, which is untrue. This sort of content is common throughout the Internet.
             </caption>
           </div>
 </section>
@@ -362,12 +380,12 @@ Though there’s no easy answer to this, discourse around transgender women in s
 
       <section class="panel" data-beats ="3">
         <div class="panel-content reveal">
-          <h1 class="beat-content">
+          <h3 class="beat-content">
 And online sites and social media take this to an extreme.
-            </h1>
-          <h2 class = "beat-content">
+            </h3>
+          <h3 class = "beat-content">
             Let's look at a few examples...
-          </h2>
+          </h3>
         </div>
 
       </section>
@@ -376,8 +394,8 @@ And online sites and social media take this to an extreme.
       <section class="panel">
         <div class="panel-content">
           <div class="reveal">
-            <h2>Let's look at a few examples...</h2>
             <p>
+              HeCheated: a database of allegedly transgender female athletes and their personal information. Also includes sections disrespecting transgender identities .
             </p>
           </div>
         </div>
@@ -455,9 +473,11 @@ function updateStory() {
     `translate3d(${-trackPosition * (maxMove / (panels.length - 1))}px, 0, 0)`;
 
   const incomingPanel =
-    isTravelBeat && activeIndex < panels.length - 1
-      ? activeIndex + 1
-      : -1;
+  isTravelBeat &&
+  fractionThroughBeat > 0.8 &&
+  activeIndex < panels.length - 1
+    ? activeIndex + 1
+    : -1;
 
   panels.forEach((panel, index) => {
     panel.classList.toggle(

@@ -260,6 +260,7 @@ body {
   width: 100%;
   max-width: none;
   text-align: left;
+  margin-top: -5vh;
 }
 .panel:nth-child(10) .panel-five-row {
   display: flex;
@@ -280,6 +281,16 @@ body {
 
 .panel:nth-child(10) .panel-text {
   flex: 1;
+}
+
+/* Move panel 10's main content closer to the top */
+/* Reduce the space between its text and first image */
+.panel:nth-child(10) .panel-content > .reveal {
+  margin-bottom: 1vh;
+}
+
+.panel:nth-child(10) .panel-image-bottom {
+  margin-top: 1vh;
 }
 
 .panel:nth-child(7) {
@@ -654,7 +665,7 @@ The sites track down transgender athletes and include information such as athlet
 
           </div>
         <div class="panel-image-bottom reveal">
-          <img src = "images/princess.png" alt="HeCheated catalogs a sophomore homecoming princess.." width="1000">
+          <img src = "images/princess.png" alt="HeCheated catalogs a sophomore homecoming princess.." width="1300">
         </div>
           <div class="panel-five-row reveal">
             <p>

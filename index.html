@@ -439,37 +439,31 @@ function updateStory() {
 
   // Move toward the next panel during ordinary beats.
   // Stay on a panel that has extra reveal beats.
-  const maxMove = track.scrollWidth - window.innerWidth;
+ const maxMove = track.scrollWidth - window.innerWidth;
   let trackPosition = activeIndex;
 
-  // Use the last beat of each panel to travel to the next one.
-  // Earlier beats on multi-beat panels stay in place for reveals.
-  if (activeIndex < panels.length - 1) {
-    const fractionThroughBeat =
-      beatPosition - Math.floor(beatPosition);
+  const fractionThroughBeat = beatPosition - Math.floor(beatPosition);
+  const isTravelBeat =
+    beatsPerPanel[activeIndex] === 1 ||
+    beatWithinPanel === beatsPerPanel[activeIndex] - 1;
 
-    const isTravelBeat =
-      beatsPerPanel[activeIndex] === 1 ||
-      beatWithinPanel === beatsPerPanel[activeIndex] - 1;
-
-    if (isTravelBeat) {
-      trackPosition += fractionThroughBeat;
-    }
+  if (isTravelBeat && activeIndex < panels.length - 1) {
+    trackPosition += fractionThroughBeat;
   }
 
   track.style.transform =
     `translate3d(${-trackPosition * (maxMove / (panels.length - 1))}px, 0, 0)`;
 
-  panels.forEach((panel, index) => {
-    const incomingPanel =
-  isTravelBeat && activeIndex < panels.length - 1
-    ? activeIndex + 1
-    : -1;
+  const incomingPanel =
+    isTravelBeat && activeIndex < panels.length - 1
+      ? activeIndex + 1
+      : -1;
 
-panel.classList.toggle(
-  "active",
-  index === activeIndex || index === incomingPanel
-);
+  panels.forEach((panel, index) => {
+    panel.classList.toggle(
+      "active",
+      index === activeIndex || index === incomingPanel
+    );
 
     panel.querySelectorAll(".beat-content").forEach((item, itemIndex) => {
       const shown =
@@ -479,7 +473,6 @@ panel.classList.toggle(
       item.classList.toggle("shown", shown);
     });
   });
-
   progressFill.style.width = `${progress * 100}%`;
   counter.textContent =
     `${String(activeIndex + 1).padStart(2, "0")} / ${String(panels.length).padStart(2, "0")}`;

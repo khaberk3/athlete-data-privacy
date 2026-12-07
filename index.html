@@ -46,7 +46,7 @@ body {
 /* The horizontal strip containing all panels */
 .track {
   display: flex;
-  width: 1200vw;
+  width: 1300vw;
   height: 100%;
   position: relative;
 
@@ -302,8 +302,6 @@ body {
   flex: 1;
 }
 
-/* Move panel 10's main content closer to the top */
-/* Reduce the space between its text and first image */
 .panel:nth-child(10) .panel-content > .reveal {
   margin-bottom: 1vh;
 }
@@ -311,6 +309,30 @@ body {
 .panel:nth-child(10) .panel-image-bottom {
   margin-top: 1vh;
   width: 85%
+}
+
+
+.panel:nth-child(13) .panel-13-layout {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  width: 100%;
+  max-width: none;
+}
+
+.panel:nth-child(13) .panel-13-image {
+  width: 50%;
+  height: auto;
+  flex: 0 0 50%;
+  display: block;
+}
+
+.panel:nth-child(13) .panel-13-text {
+  flex: 1;
+}
+
+.panel:nth-child(13) .panel-13-text p {
+  max-width: none;
 }
 
 .panel:nth-child(7) {
@@ -373,6 +395,14 @@ p2 {
   display: block;
   margin-bottom: 1em;
   font-family: Helvetica, sans-serif;
+}
+
+p3 {
+  font-size: clamp(27px, 2.5vw, 40px);
+  line-height: 2;
+  max-width: none;
+  display: block;
+  margin-bottom: 1.5em;
 }
 
 caption {
@@ -715,13 +745,30 @@ The sites track down transgender athletes and include information such as athlet
       <!-- PANEL 12 -->
       <section class="panel" data-beats ="3">
         <div class="panel-content reveal">
-          <p1 class="beat-content">
+          <p3 class="beat-content">
 You might be wondering: are kids safe with transgender players on their teams? Do transgender athletes make womens' sports unfair? How much of an impact do transgender athletes truly have?
-            </p1>
+            </p3>
           <h3 class = "beat-content">
             Let's look at the facts.
           </h3>
         </div>
+        
+    <!-- PANEL 13 -->
+<section class="panel">
+  <div class="panel-content reveal panel-13-layout">
+    <img
+      class="panel-13-image"
+      src="images/people.png"
+      alt="Transgender athletes in the NCAA."
+    >
+
+    <div class="panel-13-text">
+      <p>See the tiny red shoulder at the bottom right of this graph? That represents all the transgender athletes in the NCAA <b>before</b> transgender women were banned from playing NCAA sports in 2025. Transgender Olympians make up a fraction 10 times smaller. </p>
+      <p>Many transgender athletes have medically transitioned by taking hormones, receiving surgery, or both. Multiple studies, including a recent British Journal of Sports Medicine study, have shown transgender women to have the same physical abilities as cisgender women and sometimes even reduced strength and aerobic capacity. Though more research is needed, it’s irrational to claim that transgender women in sports will always have a physical advantage or that they are a threat to the safety of cisgender women.</p>
+      <p>HeCheated and SheWon are focused on an issue that barely exists and have no valid justification for their data privacy violations.</p>
+    </div>
+  </div>
+</section>
 
 
     </div>

@@ -182,7 +182,12 @@ body {
   max-width: none;
   text-align: left;
 }
-
+.panel:nth-child(5) .panel-five-row {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  width: 100%;
+}
 .panel:nth-child(5) .panel-image {
   width: 45%;
   flex-shrink: 0;
@@ -405,25 +410,27 @@ And online sites and social media take this to an extreme.
 
       </section>
 
-      <!-- PANEL 5 -->
-      <section class="panel" data-beats="3">
-        <div class="panel-content">
-          <div class="reveal">
-            <div class="beat-content">
-            <p>
-              HeCheated: a database of allegedly transgender female athletes and their personal information. Also includes sections disrespecting transgender identities .
-            </p>
-          <div class="panel-image reveal">
-            <img src="images/hecheated.png">
-          </div>
-          </div>
-          <div class="beat-content">
-          </p>
-            hello!
-          </p>
-          </div>
-        </div>
-        </div>
+<!-- PANEL 5 -->
+<section class="panel" data-beats="2">
+  <div class="panel-content">
+    <div class="beat-content panel-five-row">
+      <div class="panel-image">
+        <img src="images/hecheated.png"
+             alt="Screenshot from the HeCheated database">
+      </div>
+
+      <p>
+        HeCheated: a database of allegedly transgender female athletes and
+        their personal information. It also includes sections disrespecting
+        transgender identities.
+      </p>
+    </div>
+
+    <div class="beat-content">
+      <p>Hello!</p>
+    </div>
+  </div>
+</section>
 
       </section>
 

@@ -174,13 +174,28 @@ body {
   max-width: none;
 }
 
-/* PANEL 5 */
 .panel:nth-child(5) .panel-content {
-    width: 100%;
-    max-width: none;
-    text-align: center;
-    margin: 0 auto;
-    margin-top: 3vh;
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  width: 100%;
+  max-width: none;
+  text-align: left;
+}
+
+.panel:nth-child(5) .panel-image {
+  width: 45%;
+  flex-shrink: 0;
+}
+
+.panel:nth-child(5) .panel-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panel:nth-child(5) .panel-text {
+  flex: 1;
 }
 
 h1 {
@@ -200,10 +215,10 @@ h2 {
 h3 {
   font-size: clamp(38px, 6vw, 75px);
   max-width: none;
-  margin-top: 3vh;
+  margin-top: 2vh;
   display: block;
   font-family: Arial, sans-serif;
-  color: #666666;
+  color: #000000;
 }
 
 p {
@@ -391,15 +406,22 @@ And online sites and social media take this to an extreme.
       </section>
 
       <!-- PANEL 5 -->
-      <section class="panel">
+      <section class="panel" data-beats="3">
         <div class="panel-content">
           <div class="reveal">
+            <div class="beat-content">
             <p>
               HeCheated: a database of allegedly transgender female athletes and their personal information. Also includes sections disrespecting transgender identities .
             </p>
           </div>
           <div class="panel-image reveal">
-            <img src="hecheated.png">
+            <img src="images/hecheated.png">
+          </div>
+          </div>
+          <div class="beat-content">
+          </p>
+            hello!
+          </p>
           </div>
         </div>
 

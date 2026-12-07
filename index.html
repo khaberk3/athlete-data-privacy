@@ -419,7 +419,10 @@ function updateStory() {
   const scrollable = Math.max(1, story.offsetHeight - window.innerHeight);
   const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
 
-  const beatPosition = Math.min(progress * totalBeats, totalBeats - 0.001);
+  const beatPosition = Math.min(
+    progress * totalBeats,
+    totalBeats - 0.001
+  );
 
   let beatsBeforePanel = 0;
   let activeIndex = panels.length - 1;
@@ -434,18 +437,20 @@ function updateStory() {
 
   const beatWithinPanel = Math.floor(beatPosition - beatsBeforePanel);
 
+  // Move toward the next panel during ordinary beats.
+  // Stay on a panel that has extra reveal beats.
   const maxMove = track.scrollWidth - window.innerWidth;
   let trackPosition = activeIndex;
 
   if (beatsPerPanel[activeIndex] === 1 && activeIndex < panels.length - 1) {
-    const fraction = beatPosition - beatsBeforePanel;
-    trackPosition += fraction;
+    trackPosition += beatPosition - beatsBeforePanel;
   }
 
   track.style.transform =
     `translate3d(${-trackPosition * (maxMove / (panels.length - 1))}px, 0, 0)`;
 
-  // Keep your existing panels/reveal, progress, and counter code below.
+  panels.forEach((panel, index) => {
+    panel.classList.toggle("active", index === activeIndex);
 
     panel.querySelectorAll(".beat-content").forEach((item, itemIndex) => {
       const shown =

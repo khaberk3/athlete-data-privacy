@@ -433,36 +433,55 @@ function updateStory() {
 
   const beatWithinPanel = Math.floor(beatPosition - beatsBeforePanel);
 
-  // Move to the active panel and hold position during its extra beats.
+  // Move smoothly during a panel's single beat.
+  // Hold position during extra beats, such as panel 4's second beat.
   const maxMove = track.scrollWidth - window.innerWidth;
-  const panelProgress = activeIndex / (panels.length - 1);
-  track.style.transform = `translate3d(${-panelProgress * maxMove}px, 0, 0)`;// Scroll beats:
-// 0–3: move smoothly from panel 1 to panel 4
-// 3–5: stay on panel 4 for its two beats
-// 5–6: move smoothly from panel 4 to panel 5
-const panel4StartBeat = beatsPerPanel
-  .slice(0, 3)
-  .reduce((sum, beats) => sum + beats, 0);
+  let trackPosition = activeIndex;
 
-const panel4EndBeat = panel4StartBeat + beatsPerPanel[3];
+  if (beatsPerPanel[activeIndex] === 1 && activeIndex < panels.length - 1) {
+    const fraction = beatPosition - beatsBeforePanel;
+    trackPosition += fraction;
+  }
 
-let trackPosition;
+  track.style.transform =
+    `translate3d(${-trackPosition * (maxMove / (panels.length - 1))}px, 0, 0)`;
+Also remove the hard-coded panel4StartBeat / panel4EndBeat block; the replacement handles panel 4’s extra beat automatically. Keep data-beats="2" on panel 4.
 
-if (beatPosition <= panel4StartBeat) {
-  trackPosition = beatPosition;
-} else if (beatPosition <= panel4EndBeat) {
-  trackPosition = 3; // hold on panel 4
-} else {
-  trackPosition = 3 + (beatPosition - panel4EndBeat);
-}
+For clarity, the beginning of updateStory() should now look like this:
 
-const maxMove = track.scrollWidth - window.innerWidth;
-const trackProgress = trackPosition / (panels.length - 1);
+js
+function updateStory() {
+  const rect = story.getBoundingClientRect();
+  const scrollable = Math.max(1, story.offsetHeight - window.innerHeight);
+  const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
 
-track.style.transform =
-  `translate3d(${-trackProgress * maxMove}px, 0, 0)`;
-  panels.forEach((panel, index) => {
-    panel.classList.toggle("active", index === activeIndex);
+  const beatPosition = Math.min(progress * totalBeats, totalBeats - 0.001);
+
+  let beatsBeforePanel = 0;
+  let activeIndex = panels.length - 1;
+
+  for (let i = 0; i < beatsPerPanel.length; i++) {
+    if (beatPosition < beatsBeforePanel + beatsPerPanel[i]) {
+      activeIndex = i;
+      break;
+    }
+    beatsBeforePanel += beatsPerPanel[i];
+  }
+
+  const beatWithinPanel = Math.floor(beatPosition - beatsBeforePanel);
+
+  const maxMove = track.scrollWidth - window.innerWidth;
+  let trackPosition = activeIndex;
+
+  if (beatsPerPanel[activeIndex] === 1 && activeIndex < panels.length - 1) {
+    const fraction = beatPosition - beatsBeforePanel;
+    trackPosition += fraction;
+  }
+
+  track.style.transform =
+    `translate3d(${-trackPosition * (maxMove / (panels.length - 1))}px, 0, 0)`;
+
+  // Keep your existing panels/reveal, progress, and counter code below.
 
     panel.querySelectorAll(".beat-content").forEach((item, itemIndex) => {
       const shown =

@@ -418,35 +418,37 @@ function updateStory() {
   const scrollable = Math.max(1, story.offsetHeight - window.innerHeight);
   const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
 
-  const maxMove = track.scrollWidth - window.innerWidth;
-  track.style.transform = `translate3d(${-progress * maxMove}px, 0, 0)`;
-
   const beatPosition = Math.min(progress * totalBeats, totalBeats - 0.001);
 
-let beatsBeforePanel = 0;
-let activeIndex = 0;
+  let beatsBeforePanel = 0;
+  let activeIndex = panels.length - 1;
 
-for (let i = 0; i < beatsPerPanel.length; i++) {
-  if (beatPosition < beatsBeforePanel + beatsPerPanel[i]) {
-    activeIndex = i;
-    break;
+  for (let i = 0; i < beatsPerPanel.length; i++) {
+    if (beatPosition < beatsBeforePanel + beatsPerPanel[i]) {
+      activeIndex = i;
+      break;
+    }
+    beatsBeforePanel += beatsPerPanel[i];
   }
-  beatsBeforePanel += beatsPerPanel[i];
-}
 
-const beatWithinPanel = Math.floor(beatPosition - beatsBeforePanel);
+  const beatWithinPanel = Math.floor(beatPosition - beatsBeforePanel);
 
-panels.forEach((panel, index) => {
-  panel.classList.toggle("active", index === activeIndex);
+  // Move to the active panel and hold position during its extra beats.
+  const maxMove = track.scrollWidth - window.innerWidth;
+  const panelProgress = activeIndex / (panels.length - 1);
+  track.style.transform = `translate3d(${-panelProgress * maxMove}px, 0, 0)`;
 
-  panel.querySelectorAll(".beat-content").forEach((item, itemIndex) => {
-    const shown =
-      index < activeIndex ||
-      (index === activeIndex && itemIndex <= beatWithinPanel);
+  panels.forEach((panel, index) => {
+    panel.classList.toggle("active", index === activeIndex);
 
-    item.classList.toggle("shown", shown);
+    panel.querySelectorAll(".beat-content").forEach((item, itemIndex) => {
+      const shown =
+        index < activeIndex ||
+        (index === activeIndex && itemIndex <= beatWithinPanel);
+
+      item.classList.toggle("shown", shown);
+    });
   });
-});
 
   progressFill.style.width = `${progress * 100}%`;
   counter.textContent =

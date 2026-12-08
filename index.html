@@ -465,6 +465,10 @@ body {
   max-width: none;
 }
 
+.panel:nth-child(6) .panel-five-row + .panel-five-row {
+  margin-top: 1vh;
+}
+
 .panel:nth-child(7) .panel-content{
   width:100%;
 }
@@ -583,6 +587,16 @@ caption {
   line-height: 1.5;
 }
 
+.panel:nth-child(21) h1,
+.panel:nth-child(21) h2,
+.panel:nth-child(21) h3 {
+  margin-bottom: 0.5em;
+}
+
+.panel:nth-child(21) ul {
+  margin-top: 0;
+}
+
 .panel:nth-child(11) .panel-content p {
   width: 100%;
   max-width: none;
@@ -596,7 +610,7 @@ caption {
 .panel:nth-child(22) .panel-content p {
   width: 100%;
   max-width: none;
-  font-size: clamp(17px, 1.7vw, 21px);
+  font-size: clamp(22px, 2.1vw, 24px);
   line-height: 1.5;
 }
 
@@ -1022,22 +1036,21 @@ Take a look at this excerpt from HeCheated's home page.
 <section class="panel" data-beats="3">
   <div class="panel-content">
     <div class="beat-content panel-five-row">
-      <div class="panel-image">
-        <img src="images/blaire.png"
-             alt="Volleyball player Blaire Fleming">
-      </div>
-
       <p>
         When volleyball player Blaire Fleming was outed online, her entire team suffered. They faced invasive attention from the media, other schools refused to play games because they didn’t want the negative attention, and her school had to increase the presence of armed guards to defend both cis and trans athletes from violence.
       </p>
+            <div class="panel-image">
+        <img src="images/blaire.png"
+             alt="Volleyball player Blaire Fleming">
+      </div>
     </div>
 
     <div class="beat-content panel-five-row">
-      <p>Verónica Garcia was only in high school when she was outed on social media by an anti-trans activist. The story spread all over the Internet, was covered by Fox News, and resulted in legal investigations into multiple high schools in the area. Anti-trans protests were held at her meets, disrupting the experience of everyone there. Online hatred also exacerbated hardships in her personal life.
-      </p>
-      <div class="panel-image">
+        <div class="panel-image">
         <img src="images/veronica.png" alt="Track athlete Veronica Garcia">
       </div>
+      <p>Verónica Garcia was only in high school when she was outed on social media by an anti-trans activist. The story spread all over the Internet, was covered by Fox News, and resulted in legal investigations into multiple high schools in the area. Anti-trans protests were held at her meets, disrupting the experience of everyone there. Online hatred also exacerbated hardships in her personal life.
+      </p>
     </div>
   </div>
 </section>
@@ -1046,20 +1059,20 @@ Take a look at this excerpt from HeCheated's home page.
 <section class="panel" data-beats="3">
   <div class="panel-content">
     <div class="beat-content panel-five-row">
-      <p>
-        HeCheated’s social media pages (especially on X) are filled with hundreds more examples of specific transgender athletes who are outed, criticized, made fun of, and doxxed.</p>
-          <div class="panel-image">
+    <div class="panel-image">
         <img src="images/tweet2.png"
              alt="Transphobic tweet from HeCheated">
       </div>
+      <p>
+        HeCheated’s social media pages (especially on X) are filled with hundreds more examples of specific transgender athletes who are outed, criticized, made fun of, and doxxed.</p>
     </div>
 
     <div class="beat-content panel-five-row">
+      <p>Political candidates have also used data from HeCheated and SheWon to fuel their campaigns or attack others. The sites themselves also leverage their data politically: here is an example of HeCheated criticizing governor Bob Ferguson. Even the New York Times and other major outlets cite uncorroborated data from HeCheated as fact.
+      </p>
       <div class="panel-image">
         <img src="images/tweet3.png" alt="Transphobic tweet from HeCheated">
       </div>
-      <p>Political candidates have also used data from HeCheated and SheWon to fuel their campaigns or attack others. The sites themselves also leverage their data politically: here is an example of HeCheated criticizing governor Bob Ferguson. Even the New York Times and other major outlets cite uncorroborated data from HeCheated as fact.
-      </p>
 
     </div>
   </div>

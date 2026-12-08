@@ -834,7 +834,7 @@ And online sites and social media take anti-trans content to a dangerous extreme
 </section>
 
 <!-- PANEL 6 -->
-<section class="panel" data-beats="4">
+<section class="panel" data-beats="3">
   <div class="panel-content">
     <div class="beat-content panel-five-row">
       <div class="panel-image">
@@ -848,20 +848,14 @@ And online sites and social media take anti-trans content to a dangerous extreme
     </div>
 
     <div class="beat-content panel-five-row">
-      <p>Ovarit: an anti-transgender online community that was the birthing place for many of these sites and other extremist forums.</p>
+      <p>Ovarit: an anti-transgender online community that was the birthing place for many of these sites and other extremist forums. In fact, it was created when the transphobic subreddit r/GenderCritical was banned from the platform for violating
+        hate speech regulations.
     </p>
       <div class="panel-image">
         <img src="images/ovarit.png" alt="Screenshot from Ovarit">
       </div>
     </div>
 
-    <div class="beat-content panel-bottom">
-      <p>
-        Doxxing of transgender athletes is also frequently seen on commonly used social media platforms, including Instagram, Facebook,
-        X, Reddit, TikTok, and more. In fact, the transphobic subreddit r/GenderCritical was banned from the platform for violating
-        hate speech regulations.
-      </p>
-    </div>
     
   </div>
 </section>
@@ -1270,13 +1264,27 @@ function handleKeydown(event) {
 
   if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
 
+  // Only handle arrow keys while the story is in view.
+  const rect = story.getBoundingClientRect();
+  if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+
   event.preventDefault();
 
   const scrollable = story.offsetHeight - window.innerHeight;
-  const beatStep = scrollable / totalBeats;
+  const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+  const currentBeat = progress * totalBeats;
 
-  window.scrollBy({
-    top: event.key === "ArrowRight" ? beatStep : -beatStep,
+  // Right goes to the next beat boundary; Left goes to the previous one.
+  const targetBeat = event.key === "ArrowRight"
+    ? Math.floor(currentBeat + 0.001) + 1
+    : Math.ceil(currentBeat - 0.001) - 1;
+
+  const clampedBeat = Math.max(0, Math.min(totalBeats, targetBeat));
+  const storyTop = window.scrollY + rect.top;
+  const targetY = storyTop + (clampedBeat / totalBeats) * scrollable;
+
+  window.scrollTo({
+    top: targetY,
     behavior: "smooth"
   });
 }

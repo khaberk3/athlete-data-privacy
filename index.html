@@ -46,7 +46,7 @@ body {
 /* The horizontal strip containing all panels */
 .track {
   display: flex;
-  width: 2100vw;
+  width: 2200vw;
   height: 100%;
   position: relative;
 
@@ -206,6 +206,13 @@ body {
 }
 
 .panel:nth-child(15) .panel-content {
+  margin: 0 auto;
+  margin-top: 2vh;
+  width: 100%;
+  max-width: none;
+}
+
+.panel:nth-child(22) .panel-content {
   margin: 0 auto;
   margin-top: 2vh;
   width: 100%;
@@ -584,6 +591,32 @@ caption {
 .panel:nth-child(19) .panel-content p {
   width: 100%;
   max-width: none;
+}
+
+.panel:nth-child(22) .panel-content p {
+  width: 100%;
+  max-width: none;
+}
+
+.panel:nth-child(19) .panel-content > p1,
+.panel:nth-child(19) .panel-content > p,
+.panel:nth-child(19) .panel-content > .beat-content > p {
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+.panel:nth-child(20) .panel-content {
+  width: 100%;
+  max-width: none;
+}
+
+.panel:nth-child(20) .panel-content p3 {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+.panel:nth-child(21) ul {
+  font-size: clamp(22px, 2.5vw, 32px);
+  line-height: 1.5;
 }
 
 /* Text fades in as its panel becomes active */
@@ -1099,10 +1132,21 @@ Take a look at this excerpt from HeCheated's home page.
     </ul>
   </li>
 </ul>
-
-
   </div>
 </section>
+
+  <!-- Panel 22 -->
+  <section class="panel" data-beats ="4">
+    <div class="panel-content reveal">
+          <p class="beat-content">
+HeCheated is a discriminatory, unreliable violation of privacy and rights that has no place on the Internet.
+            </p>
+      <p class="beat-content">
+        Instead, more pressing issues in women’s sports deserve the attention of athletes, voters, and parents: creating more opportunities for girls to play, preventing sexual harassment and assult from coaches, increasing access to hormones for transgender players, and denying bills that create barriers against girls’ participation. 
+      </p>
+      <p class="beat-content">
+        Transgender women are not a threat to women’s sports. The real threats are HeCheated, SheWon, Reduxx, Ovarit and many more like them: hubs of online data compromise with no one’s best interest at heart.
+      </section>
       
     </div>
   </div>
